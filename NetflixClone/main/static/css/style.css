@@ -1,0 +1,773 @@
+/* ==================== GENEL AYARLAR ==================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --dark-bg: #141414;
+    --netflix-red: #E50914;
+    --text-white: #ffffff;
+    --text-gray: #808080;
+    --card-hover-scale: 1.05;
+    --transition: all 0.3s ease;
+}
+
+body {
+    background-color: var(--dark-bg);
+    color: var(--text-white);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    overflow-x: hidden;
+}
+
+/* ==================== NAVİGASYON BARI ==================== */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    height: 70px;
+    background-color: transparent;
+    transition: var(--transition);
+    z-index: 1000;
+    padding: 0 50px;
+}
+
+.navbar.scrolled {
+    background-color: rgba(0, 0, 0, 0.9);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+}
+
+.navbar-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100%;
+}
+
+.navbar-logo {
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.netflix-logo {
+    color: var(--netflix-red);
+    letter-spacing: 3px;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.search-container {
+    display: flex;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    padding: 5px 10px;
+    transition: var(--transition);
+}
+
+.search-container:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.search-input {
+    background: none;
+    border: none;
+    color: var(--text-white);
+    width: 150px;
+    padding: 5px;
+    outline: none;
+    font-size: 14px;
+}
+
+.search-input::placeholder {
+    color: var(--text-gray);
+}
+
+.search-btn,
+.profile-btn {
+    background: none;
+    border: none;
+    color: var(--text-white);
+    font-size: 20px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.search-btn:hover,
+.profile-btn:hover {
+    color: var(--netflix-red);
+}
+
+/* ==================== HERO SECTİON ==================== */
+.hero {
+    width: 100%;
+    height: 100vh;
+    margin-top: 70px;
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0.3) 0%,
+        rgba(0, 0, 0, 0.5) 50%,
+        rgba(20, 20, 20, 1) 100%
+    );
+}
+
+.hero-content {
+    position: absolute;
+    bottom: 100px;
+    left: 50px;
+    max-width: 500px;
+    z-index: 10;
+    animation: slideInUp 0.8s ease-out;
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-title {
+    font-size: 48px;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.8);
+}
+
+.hero-description {
+    font-size: 18px;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: rgba(255, 255, 255, 0.8);
+    text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.8);
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-play {
+    background-color: var(--text-white);
+    color: var(--dark-bg);
+}
+
+.btn-play:hover {
+    background-color: rgba(255, 255, 255, 0.8);
+    transform: scale(1.05);
+}
+
+.btn-info {
+    background-color: rgba(109, 109, 110, 0.7);
+    color: var(--text-white);
+}
+
+.btn-info:hover {
+    background-color: rgba(109, 109, 110, 0.4);
+}
+
+/* ==================== ANA İÇERİK ==================== */
+.main-content {
+    padding: 40px 50px;
+    background-color: var(--dark-bg);
+}
+
+.movie-row {
+    margin-bottom: 50px;
+    position: relative;
+}
+
+.row-title {
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: var(--text-white);
+}
+
+.movies-container {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    padding: 10px 0;
+    position: relative;
+}
+
+/* Kaydırma çubuğunu gizle */
+.movies-container::-webkit-scrollbar {
+    height: 5px;
+}
+
+.movies-container::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.movies-container::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 5px;
+}
+
+/* ==================== FİLM KARTI ==================== */
+.movie-card {
+    min-width: 250px;
+    height: 150px;
+    border-radius: 5px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+    transition: var(--transition);
+    display: flex;
+    align-items: flex-end;
+    flex-shrink: 0;
+}
+
+.movie-card:hover {
+    transform: scale(var(--card-hover-scale));
+    box-shadow: 0 8px 24px rgba(229, 9, 20, 0.4);
+    z-index: 100;
+}
+
+.movie-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0) 0%,
+        rgba(0, 0, 0, 0.7) 100%
+    );
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.movie-card:hover::before {
+    opacity: 1;
+}
+
+.movie-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 15px;
+    opacity: 0;
+    transition: var(--transition);
+    z-index: 10;
+}
+
+.movie-card:hover .movie-info {
+    opacity: 1;
+}
+
+.movie-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-white);
+    margin-bottom: 5px;
+}
+
+.movie-rating {
+    font-size: 12px;
+    color: var(--netflix-red);
+}
+
+/* ==================== KAYDIRMA OKLARI ==================== */
+.scroll-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    height: 40px;
+    background-color: rgba(0, 0, 0, 0.5);
+    border: none;
+    border-radius: 50%;
+    color: var(--text-white);
+    font-size: 20px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: var(--transition);
+    z-index: 50;
+    opacity: 0;
+}
+
+.movie-row:hover .scroll-arrow {
+    opacity: 1;
+}
+
+.scroll-arrow:hover {
+    background-color: var(--netflix-red);
+    transform: translateY(-50%) scale(1.1);
+}
+
+.scroll-arrow-left {
+    left: 0;
+}
+
+.scroll-arrow-right {
+    right: 0;
+}
+
+/* ==================== RESPONSIVE TASARIM ==================== */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 0 20px;
+        height: 60px;
+    }
+
+    .navbar-logo {
+        font-size: 20px;
+    }
+
+    .search-container {
+        display: none;
+    }
+
+    .navbar-right {
+        gap: 15px;
+    }
+
+    .hero-content {
+        left: 20px;
+        max-width: 300px;
+        bottom: 50px;
+    }
+
+    .hero-title {
+        font-size: 32px;
+    }
+
+    .hero-description {
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .hero-buttons {
+        gap: 10px;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 14px;
+    }
+
+    .main-content {
+        padding: 30px 20px;
+    }
+
+    .movie-card {
+        min-width: 180px;
+        height: 110px;
+    }
+
+    .movie-row {
+        margin-bottom: 30px;
+    }
+
+    .row-title {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        padding: 0 15px;
+        height: 50px;
+    }
+
+    .netflix-logo {
+        font-size: 16px;
+        letter-spacing: 1px;
+    }
+
+    .profile-btn {
+        font-size: 18px;
+    }
+
+    .hero {
+        margin-top: 50px;
+    }
+
+    .hero-content {
+        left: 15px;
+        bottom: 30px;
+        max-width: 250px;
+    }
+
+    .hero-title {
+        font-size: 24px;
+        margin-bottom: 15px;
+    }
+
+    .hero-description {
+        font-size: 12px;
+        display: none;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .btn {
+        width: 100%;
+        justify-content: center;
+        padding: 10px 15px;
+        font-size: 12px;
+    }
+
+    .main-content {
+        padding: 20px 15px;
+    }
+
+    .movie-card {
+        min-width: 140px;
+        height: 85px;
+    }
+
+    .movie-info {
+        padding: 10px;
+    }
+
+    .movie-title {
+        font-size: 12px;
+    }
+
+    .row-title {
+        font-size: 16px;
+        margin-bottom: 10px;
+    }
+
+    .scroll-arrow {
+        width: 35px;
+        height: 35px;
+        font-size: 16px;
+    }
+}
+
+/* ==================== ANIMASYONLAR ==================== */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.movie-card {
+    animation: fadeIn 0.5s ease-out;
+}
+
+/* ==================== MODAL ==================== */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    animation: fadeIn 0.3s ease-out;
+}
+
+.modal.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background-color: var(--dark-bg);
+    width: 90%;
+    max-width: 900px;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(229, 9, 20, 0.5);
+    animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(50px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--text-white);
+    cursor: pointer;
+    background: none;
+    border: none;
+    z-index: 2001;
+    transition: var(--transition);
+}
+
+.close-btn:hover {
+    color: var(--netflix-red);
+    transform: scale(1.2);
+}
+
+.modal-image {
+    width: 100%;
+    height: 400px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+}
+
+.modal-image::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 150px;
+    background: linear-gradient(
+        180deg,
+        rgba(0, 0, 0, 0) 0%,
+        rgba(20, 20, 20, 0.9) 100%
+    );
+}
+
+.modal-info {
+    padding: 40px;
+    color: var(--text-white);
+}
+
+#modalTitle {
+    font-size: 36px;
+    margin-bottom: 15px;
+    color: var(--netflix-red);
+}
+
+#modalRating {
+    font-size: 16px;
+    color: var(--netflix-red);
+    margin-bottom: 20px;
+}
+
+#modalDescription {
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 30px;
+    max-width: 600px;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-add {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-add:hover {
+    background-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ==================== ARAMA MODAL ==================== */
+.search-modal-content {
+    max-width: 800px;
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+.search-modal-content h2 {
+    color: var(--netflix-red);
+    margin-bottom: 20px;
+    font-size: 28px;
+}
+
+.search-results-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.search-result-card {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.search-result-card:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(229, 9, 20, 0.3);
+}
+
+.search-result-image {
+    width: 100%;
+    height: 120px;
+    background-size: cover;
+    background-position: center;
+}
+
+.search-result-info {
+    padding: 15px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.search-result-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--text-white);
+    margin-bottom: 8px;
+}
+
+.search-result-rating {
+    font-size: 12px;
+    color: var(--netflix-red);
+    margin-bottom: 10px;
+}
+
+.search-result-btn {
+    background-color: var(--netflix-red);
+    color: var(--text-white);
+    border: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: var(--transition);
+}
+
+.search-result-btn:hover {
+    background-color: #C40812;
+}
+
+.no-results {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-gray);
+    font-size: 16px;
+}
+
+/* ==================== VİDEO MODAL ==================== */
+.video-modal-content {
+    max-width: 1000px;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.video-info {
+    padding: 30px;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.video-info h3 {
+    color: var(--netflix-red);
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.video-info p {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+}
+
+#videoPlayer {
+    background-color: #000;
+}
+
+@media (max-width: 768px) {
+    .modal-content {
+        width: 95%;
+        max-height: 90vh;
+        overflow-y: auto;
+    }
+
+    .modal-image {
+        height: 250px;
+    }
+
+    .modal-info {
+        padding: 25px;
+    }
+
+    #modalTitle {
+        font-size: 24px;
+    }
+
+    #modalDescription {
+        font-size: 14px;
+    }
+
+    .modal-buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+}

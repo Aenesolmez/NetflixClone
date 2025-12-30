@@ -1,0 +1,133 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Netflix Clone</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <!-- Navigasyon Barı -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-logo">
+                <span class="netflix-logo">NETFLIX</span>
+            </div>
+            <div class="navbar-right">
+                <div class="search-container">
+                    <input type="text" placeholder="Ara..." class="search-input" id="searchInput">
+                    <button class="search-btn">🔍</button>
+                </div>
+                <button class="profile-btn" id="watchlistBtn" title="İzleme Listesi">📋</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-image" style="background-image: url('https://via.placeholder.com/1920x600/141414/E50914?text=Film+Afiş');">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">Büyük Macera Filmi</h1>
+                <p class="hero-description">
+                    Dünyayı kurtarmak için bir maceraya çık. Yüksek aksiyonlu, heyecan dolu bir yolculuk seni bekliyor.
+                </p>
+                <div class="hero-buttons">
+                    <button class="btn btn-play">▶ Oynat</button>
+                    <button class="btn btn-info">ℹ Daha Fazla Bilgi</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Film Şeritleri -->
+    <main class="main-content">
+        <!-- Trendler Şeridi -->
+        <section class="movie-row">
+            <h2 class="row-title">🔥 Trendler</h2>
+            <div class="movies-container" data-type="trending">
+                <!-- Film kartları buraya dinamik olarak eklenecek -->
+            </div>
+            <div class="scroll-arrow scroll-arrow-left" data-row="trending">❮</div>
+            <div class="scroll-arrow scroll-arrow-right" data-row="trending">❯</div>
+        </section>
+
+        <!-- Popüler Şeridi -->
+        <section class="movie-row">
+            <h2 class="row-title">⭐ Popüler</h2>
+            <div class="movies-container" data-type="popular">
+                <!-- Film kartları buraya dinamik olarak eklenecek -->
+            </div>
+            <div class="scroll-arrow scroll-arrow-left" data-row="popular">❮</div>
+            <div class="scroll-arrow scroll-arrow-right" data-row="popular">❯</div>
+        </section>
+
+        <!-- Kategoriler Şeridi -->
+        <section class="movie-row">
+            <h2 class="row-title">🎬 Kategoriler</h2>
+            <div class="movies-container" data-type="categories">
+                <!-- Film kartları buraya dinamik olarak eklenecek -->
+            </div>
+            <div class="scroll-arrow scroll-arrow-left" data-row="categories">❮</div>
+            <div class="scroll-arrow scroll-arrow-right" data-row="categories">❯</div>
+        </section>
+    </main>
+
+    <!-- Film Detay Modal -->
+    <div id="movieModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-image" id="modalImage"></div>
+            <div class="modal-info">
+                <h2 id="modalTitle">Film Başlığı</h2>
+                <p id="modalRating">⭐ Puan: 8.5/10</p>
+                <p id="modalDescription">Bu film hakkında açıklama yazısı...</p>
+                <div class="modal-buttons">
+                    <button class="btn btn-play">▶ Oynat</button>
+                    <button class="btn btn-add" id="addToWatchlistBtn">➕ Listem'e Ekle</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Arama Sonuçları Modal -->
+    <div id="searchModal" class="modal">
+        <div class="modal-content search-modal-content">
+            <span class="close-btn" id="searchCloseBtn">&times;</span>
+            <h2>Arama Sonuçları</h2>
+            <div id="searchResults" class="search-results-container">
+                <!-- Arama sonuçları buraya gelecek -->
+            </div>
+        </div>
+    </div>
+
+    <!-- İzleme Listesi Modal -->
+    <div id="watchlistModal" class="modal">
+        <div class="modal-content search-modal-content">
+            <span class="close-btn" id="watchlistCloseBtn">&times;</span>
+            <h2>📋 İzleme Listesi</h2>
+            <div id="watchlistContent" class="search-results-container">
+                <!-- Kaydedilen filmler buraya gelecek -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Video Oynatıcı Modal -->
+    <div id="videoModal" class="modal">
+        <div class="modal-content video-modal-content">
+            <span class="close-btn" id="videoCloseBtn">&times;</span>
+            <video id="videoPlayer" controls autoplay style="width: 100%; height: auto; max-height: 600px;">
+                <source id="videoSource" src="" type="video/mp4">
+                Tarayıcınız HTML5 video desteğini desteklemiyor.
+            </video>
+            <div class="video-info">
+                <h3 id="videoTitle">Film Adı</h3>
+                <p id="videoDesc">Film açıklaması...</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
